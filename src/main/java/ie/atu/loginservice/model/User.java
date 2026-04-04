@@ -10,11 +10,11 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name="users")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@Table(name = "users")  // user is a reserved keyword in h2 hence it bugs out which is why we call the table users instead
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
