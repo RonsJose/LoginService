@@ -1,8 +1,6 @@
 package ie.atu.loginservice.controller;
 
-import ie.atu.loginservice.dto.Login;
-import ie.atu.loginservice.dto.Register;
-import ie.atu.loginservice.dto.Response;
+import ie.atu.loginservice.model.User;
 import ie.atu.loginservice.service.LoginService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -18,12 +16,12 @@ public class LoginController {
     private final LoginService loginService;
 
     @PostMapping("/register")
-    public ResponseEntity<String> register(@RequestBody Register request) {
-        return ResponseEntity.ok(loginService.register(request));
+    public ResponseEntity<?> register(@RequestBody User register) {
+        return ResponseEntity.ok(loginService.register(register));
     }
 
     @PostMapping("/login")
-    public ResponseEntity<Response> login(@RequestBody Login request) {
-        return ResponseEntity.ok(loginService.login(request));
+    public ResponseEntity<?> login(@RequestBody User login) {
+        return ResponseEntity.ok(loginService.login(login));
     }
 }
