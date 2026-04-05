@@ -12,7 +12,6 @@ import java.util.List;
 @RequiredArgsConstructor
 public class LoginService {
 
-    private List<User> users;
     private final UserRepo userRepository;
 
     public String register(User user) {
@@ -20,16 +19,16 @@ public class LoginService {
             throw new RuntimeException("Username already exists");
         }
         userRepository.save(user);
-        return "User registered successfully";
+        return "Successfully registered";
     }
 
-    public String login(User request) {
+    public Long login(User request) {
         User user = userRepository.findByUsername(request.getUsername())
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         if (!user.getPassword().equals(request.getPassword())) {
             throw new RuntimeException("Incorrect password");
         }
-        return "Successfully logged in";
+        return user.getId();
     }
 }
