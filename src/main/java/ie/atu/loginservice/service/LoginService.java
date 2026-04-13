@@ -6,15 +6,17 @@ import ie.atu.loginservice.repository.UserRepo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-
 @Service
 @RequiredArgsConstructor
 public class LoginService {
 
     private final UserRepo userRepository;
 
-    public String register(User user) {
+    public String register(String username, String password) {
+        User user = new User();
+        user.setUsername(username);
+        user.setPassword(password);
+
         if (userRepository.findByUsername(user.getUsername()).isPresent()) {
             throw new RuntimeException("Username already exists");
         }

@@ -4,10 +4,7 @@ import ie.atu.loginservice.model.User;
 import ie.atu.loginservice.service.LoginService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/auth")
@@ -16,8 +13,8 @@ public class LoginController {
     private final LoginService loginService;
 
     @PostMapping("/register")
-    public ResponseEntity<?> register(@RequestBody User register) {
-        return ResponseEntity.ok(loginService.register(register));
+    public ResponseEntity<?> register(@RequestParam String username, @RequestParam String password) {
+        return ResponseEntity.ok(loginService.register(username,password));
     }
 
     @PostMapping("/login")
