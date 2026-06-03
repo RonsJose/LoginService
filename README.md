@@ -16,9 +16,15 @@ A simple object-oriented login and user management system that allows users to c
 * Abstraction – Login and data handling are managed through simple methods
 * Separation of Concerns – Authentication and tracking features are handled separately
 
+# Tech Stack:
+* Java (Spring Boot)
+* H2 Database
+* Spring Data JPA
+* Swagger
+
 # Future Improvements:
 * Add password hashing for improved security
 * Move from H2 to a persistent database (e.g. PostgreSQL)
 * Add JWT-based authentication
 * Improve frontend or build a web/mobile interface
-* Add analytics for workout and calorie trends
+
